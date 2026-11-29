@@ -312,6 +312,14 @@ func TestEmbeddedMigrationsContainUsableMVPDataModel(t *testing.T) {
 			version:  "017_investigation_prompt_audits",
 			snippets: []string{"investigation_runs", "prompt_context_audit", "jsonb_typeof"},
 		},
+		{
+			version: "018_investigation_context_snapshots",
+			snippets: []string{
+				"investigation_context_snapshots", "catalog_revision_id", "context_hash",
+				"protect_investigation_context_snapshot", "prompt_context_audit IS NULL",
+				"verify_investigation_snapshot_audit",
+			},
+		},
 	}
 
 	if len(runner.migrations) != len(expected) {
