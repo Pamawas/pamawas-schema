@@ -78,8 +78,9 @@ CREATE TABLE reports (
 
 ## Migrations
 
-Located in `migrations/`:
-- `001_init.sql` — Initial schema with all 5 tables + indexes
+`migrations/001_baseline.sql` bootstraps an empty PostgreSQL database. It defines the current tables, indexes, constraints, and triggers. The migration runner applies it once in a transaction and records `001_baseline` in `schema_migrations`.
+
+For a rebuild, provision an empty database and run the new schema service before starting the other Pamawas services. A database with the previous `001_init` migration history requires the previous schema release.
 
 ## Migration Runner Service
 
@@ -145,15 +146,13 @@ type Incident struct {
 ## Quick Start
 
 ```bash
-# Run migrations manually
-psql $DATABASE_URL -f migrations/001_init.sql
-
-# Or use the migration runner
-go run main.go migrate
+# Apply the embedded baseline from the pamawas-schema directory
+PAMAWAS_SCHEMA_MIGRATE_ONLY=true go run .
 
 # Docker
 docker build -t pamawas-schema .
-docker run -e DATABASE_URL="postgres://..." pamawas-schema migrate
+docker run -e DATABASE_URL="postgres://..." \
+  -e PAMAWAS_SCHEMA_MIGRATE_ONLY=true pamawas-schema
 ```
 
 ## Configuration

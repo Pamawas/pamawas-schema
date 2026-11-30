@@ -65,7 +65,7 @@ func TestLoadPanicsWithoutDatabaseURL(t *testing.T) {
 
 func TestValidate(t *testing.T) {
 	dir := t.TempDir()
-	migration := filepath.Join(dir, "001_init.sql")
+	migration := filepath.Join(dir, "001_baseline.sql")
 	if err := os.WriteFile(migration, []byte("SELECT 1;"), 0o600); err != nil {
 		t.Fatal(err)
 	}
@@ -80,6 +80,7 @@ func TestValidate(t *testing.T) {
 		{"missing database", Config{Port: "8080", UseEmbedded: true}, "database_url is required"},
 		{"missing port", Config{DatabaseURL: "db", UseEmbedded: true}, "port is required"},
 		{"missing directory", Config{DatabaseURL: "db", Port: "8080", MigrationsDir: filepath.Join(dir, "missing")}, "does not exist"},
+		{"missing baseline", Config{DatabaseURL: "db", Port: "8080", MigrationsDir: t.TempDir()}, "missing 001_baseline.sql"},
 	}
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {

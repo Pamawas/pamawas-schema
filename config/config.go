@@ -8,6 +8,8 @@ import (
 	"github.com/spf13/viper"
 )
 
+const BaselineVersion = "001_baseline"
+
 type Config struct {
 	DatabaseURL   string
 	MigrationsDir string
@@ -71,8 +73,9 @@ func (c Config) Validate() error {
 		if _, err := os.Stat(c.MigrationsDir); os.IsNotExist(err) {
 			return fmt.Errorf("migrations_dir does not exist: %s", c.MigrationsDir)
 		}
-		if _, err := os.Stat(filepath.Join(c.MigrationsDir, "001_init.sql")); os.IsNotExist(err) {
-			return fmt.Errorf("migrations_dir missing 001_init.sql")
+		baseline := BaselineVersion + ".sql"
+		if _, err := os.Stat(filepath.Join(c.MigrationsDir, baseline)); os.IsNotExist(err) {
+			return fmt.Errorf("migrations_dir missing %s", baseline)
 		}
 	}
 	return nil

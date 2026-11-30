@@ -162,6 +162,9 @@ func (mr *MigrationRunner) Run(ctx context.Context) error {
 			log.Printf("Skipping already applied migration: %s", migration.Version)
 			continue
 		}
+		if migration.Version == config.BaselineVersion && applied["001_init"] {
+			return fmt.Errorf("migration %s requires a fresh Pamawas database because 001_init is already recorded", migration.Version)
+		}
 
 		log.Printf("Applying migration: %s", migration.Version)
 		start := time.Now()
