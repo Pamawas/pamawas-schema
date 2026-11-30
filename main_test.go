@@ -320,6 +320,10 @@ func TestEmbeddedMigrationsContainUsableMVPDataModel(t *testing.T) {
 				"verify_investigation_snapshot_audit",
 			},
 		},
+		{
+			version:  "019_report_discord_payload",
+			snippets: []string{"ALTER TABLE reports", "discord_payload jsonb"},
+		},
 	}
 
 	if len(runner.migrations) != len(expected) {
